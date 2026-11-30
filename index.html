@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Bookshelf - Books, Gifts & More</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3c72;
+            --secondary: #2a5298;
+            --accent: #ffc107;
+            --gold: #d4af37;
+            --dark: #1a1a2e;
+        }
+        * { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; color: #333; overflow-x: hidden; }
+        h1, h2, h3, .brand-font { font-family: 'Playfair Display', serif; }
+        
+        /* Navbar */
+        .navbar-custom {
+            background: rgba(30, 60, 114, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            transition: 0.3s;
+        }
+        .navbar-custom.scrolled { padding: 8px 0; box-shadow: 0 2px 20px rgba(0,0,0,0.1); }
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: white !important;
+        }
+        .navbar-brand span { color: var(--accent); }
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            font-weight: 500;
+            margin: 0 8px;
+            position: relative;
+            transition: 0.3s;
+        }
+        .nav-link:hover { color: var(--accent) !important; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 50%;
+            width: 0; height: 2px;
+            background: var(--accent);
+            transition: 0.3s;
+        }
+        .nav-link:hover::after { width: 100%; left: 0; }
+        .btn-account {
+            background: var(--accent);
+            color: var(--dark) !important;
+            padding: 8px 20px !important;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        .btn-account:hover { background: #ffca2c; transform: translateY(-2px); color: var(--dark) !important; }
+        
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(30,60,114,0.9) 0%, rgba(42,82,152,0.85) 100%),
+                        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1600') center/cover;
+            color: white;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -20%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(255,193,7,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+        .hero-content { position: relative; z-index: 2; }
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+        }
+        .hero h1 span {
+            background: linear-gradient(90deg, #ffc107, #ffeb3b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero .lead { font-size: 1.3rem; margin-bottom: 2rem; opacity: 0.95; animation: fadeInUp 1s ease 0.3s backwards; }
+        .hero-badges { display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 2rem; animation: fadeInUp 1s ease 0.5s backwards; }
+        .hero-badge {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.9rem;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .btn-hero {
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            margin-right: 15px;
+        }
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #ffc107, #ff9800);
+            border: none;
+            color: #1a1a2e;
+            box-shadow: 0 8px 20px rgba(255,193,7,0.4);
+        }
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(255,193,7,0.5);
+            color: #1a1a2e;
+        }
+        .btn-outline-custom { border: 2px solid white; color: white; background: transparent; }
+        .btn-outline-custom:hover { background: white; color: var(--primary); }
+        
+        /* Sections */
+        section { padding: 100px 0; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px; left: 50%;
+            transform: translateX(-50%);
+            width: 80px; height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+        .section-title p { color: #666; font-size: 1.1rem; max-width: 600px; margin: 20px auto 0; }
+        
+        /* About */
+        .about { background: #f8f9fa; }
+        .about-feature {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            height: 100%;
+        }
+        .about-feature:hover { transform: translateY(-10px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+        .about-feature .icon {
+            width: 80px; height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        /* Categories */
+        .category-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 280px;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+        .category-card:hover { transform: translateY(-10px); }
+        .category-card .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+            color: white;
+        }
+        .category-card h4 { font-weight: 700; margin-bottom: 5px; }
+        .cat-books { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .cat-gifts { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .cat-notebooks { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+        .cat-games { background: linear-gradient(135deg, #fa709a, #fee140); }
+        .cat-stationery { background: linear-gradient(135deg, #30cfd0, #330867); }
+        .cat-other { background: linear-gradient(135deg, #a8edea, #fed6e3); color: #333 !important; }
+        .cat-icon { font-size: 4rem; position: absolute; top: 20px; right: 20px; opacity: 0.3; }
+        
+        /* Membership */
+        .membership {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .membership .section-title h2 { color: white; }
+        .membership .section-title p { color: rgba(255,255,255,0.8); }
+        .member-tier {
+            position: relative;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: 0.4s;
+            height: 100%;
+        }
+        .member-tier:hover { transform: translateY(-15px) scale(1.02); background: rgba(255,255,255,0.1); }
+        .member-tier.featured {
+            background: linear-gradient(135deg, rgba(255,193,7,0.2), rgba(255,152,0,0.1));
+            border: 2px solid var(--accent);
+            transform: scale(1.05);
+        }
+        .member-tier.featured::before {
+            content: '⭐ MOST POPULAR';
+            position: absolute;
+            top: -15px; left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: var(--dark);
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .tier-icon {
+            width: 90px; height: 90px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+        .tier-regular .tier-icon { background: linear-gradient(135deg, #6c757d, #495057); }
+        .tier-silver .tier-icon { background: linear-gradient(135deg, #c0c0c0, #808080); }
+        .tier-gold .tier-icon { background: linear-gradient(135deg, #ffd700, #ff8f00); }
+        .tier-platinum .tier-icon { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .tier-name { font-size: 1.8rem; font-weight: 700; margin-bottom: 10px; }
+        .tier-discount { font-size: 3rem; font-weight: 900; color: var(--accent); margin: 15px 0; }
+        .tier-discount small { font-size: 1.2rem; opacity: 0.8; }
+        .tier-features { list-style: none; padding: 0; margin: 20px 0; text-align: left; }
+        .tier-features li { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 0.95rem; }
+        .tier-features li i { color: var(--accent); margin-right: 8px; }
+        
+        /* Loyalty */
+        .loyalty { background: #fff; }
+        .loyalty-card {
+            background: linear-gradient(135deg, #ffd700 0%, #ff8f00 100%);
+            color: #1a1a2e;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(255,143,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .loyalty-card::before {
+            content: '⭐';
+            position: absolute;
+            top: -30px; right: -30px;
+            font-size: 200px;
+            opacity: 0.1;
+        }
+        .loyalty-step {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            height: 100%;
+            transition: 0.3s;
+        }
+        .loyalty-step:hover { transform: translateY(-5px); }
+        .step-number {
+            width: 50px; height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 15px;
+        }
+        
+        /* Promotions */
+        .promotions { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; }
+        .promotions .section-title h2 { color: white; }
+        .promotions .section-title p { color: rgba(255,255,255,0.9); }
+        .promo-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: 0.3s;
+            height: 100%;
+        }
+        .promo-card:hover { transform: scale(1.05); background: rgba(255,255,255,0.25); }
+        .promo-badge {
+            display: inline-block;
+            background: white;
+            color: #f5576c;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .promo-discount { font-size: 3rem; font-weight: 900; margin: 15px 0; }
+        
+        /* Why Choose Us */
+        .why-us { background: #f8f9fa; }
+        .why-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            height: 100%;
+            border-left: 4px solid var(--accent);
+        }
+        .why-card:hover { transform: translateX(10px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .why-card .icon { font-size: 2.5rem; color: var(--primary); margin-bottom: 15px; }
+        
+        /* Contact */
+        .contact { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; }
+        .contact .section-title h2 { color: white; }
+        .contact .section-title p { color: rgba(255,255,255,0.8); }
+        .contact-info-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: 0.3s;
+            height: 100%;
+        }
+        .contact-info-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.15); }
+        .contact-info-card .icon {
+            width: 60px; height: 60px;
+            background: var(--accent);
+            color: var(--dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 15px;
+        }
+        
+        /* Footer */
+        footer { background: var(--dark); color: rgba(255,255,255,0.8); padding: 60px 0 20px; }
+        footer h5 { color: var(--accent); margin-bottom: 20px; font-weight: 700; }
+        footer a { color: rgba(255,255,255,0.7); text-decoration: none; transition: 0.3s; display: block; padding: 5px 0; }
+        footer a:hover { color: var(--accent); padding-left: 5px; }
+        .social-icons a {
+            display: inline-flex;
+            width: 40px; height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            padding: 0;
+        }
+        .social-icons a:hover { background: var(--accent); color: var(--dark); padding-left: 0; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; margin-top: 40px; text-align: center; font-size: 0.9rem; }
+        
+        /* Floating WhatsApp */
+        .floating-btn {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            width: 60px; height: 60px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 20px rgba(37,211,102,0.4);
+            z-index: 999;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .floating-btn:hover { transform: scale(1.1); color: white; }
+        
+        /* ============ MY ACCOUNT ============ */
+        .account-section { 
+            display: none; 
+            background: #f4f6f9; 
+            min-height: 100vh; 
+            padding-top: 100px; 
+            padding-bottom: 50px; 
+        }
+        .account-section.active { display: block; }
+        
+        .account-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+        .account-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px;
+        }
+        .account-avatar {
+            width: 80px; height: 80px;
+            background: var(--accent);
+            color: var(--dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-right: 20px;
+        }
+        .points-badge-big {
+            background: linear-gradient(135deg, #ffd700, #ff8f00);
+            color: var(--dark);
+            padding: 15px 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(255,143,0,0.3);
+        }
+        .points-badge-big .points-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+        .stat-mini {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .stat-mini:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+        .stat-mini .stat-value { font-size: 1.8rem; font-weight: 700; color: var(--primary); }
+        .stat-mini .stat-label { font-size: 0.85rem; color: #666; }
+        
+        .purchase-item {
+            border-left: 3px solid var(--accent);
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+            border-radius: 0 10px 10px 0;
+            transition: 0.3s;
+        }
+        .purchase-item:hover { background: #e9ecef; transform: translateX(5px); }
+        
+        .tier-badge-member {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .tier-regular { background: #6c757d; color: white; }
+        .tier-silver { background: linear-gradient(135deg, #c0c0c0, #808080); color: white; }
+        .tier-gold { background: linear-gradient(135deg, #ffd700, #ff8f00); color: #1a1a2e; }
+        .tier-platinum { background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
+        
+        .login-tabs .nav-link {
+            color: #666 !important;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            padding: 12px 20px !important;
+            margin: 0 5px;
+        }
+        .login-tabs .nav-link.active {
+            background: var(--primary) !important;
+            color: white !important;
+            border-color: var(--primary);
+        }
+        .login-tabs .nav-link::after { display: none; }
+        
+        .spin { animation: spin 1s linear infinite; }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        .loading-overlay.active { display: flex; }
+        .loading-box {
+            background: white;
+            padding: 30px 50px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .section-title h2 { font-size: 2rem; }
+            section { padding: 60px 0; }
+            .member-tier.featured { transform: scale(1); }
+            .account-avatar { width: 60px; height: 60px; font-size: 2rem; margin-right: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOADING OVERLAY -->
+<div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-box">
+        <i class="bi bi-arrow-repeat spin fs-1 text-primary"></i>
+        <h5 class="mt-3 mb-0">Loading your data...</h5>
+        <small class="text-muted">Please wait</small>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top" id="mainNav">
+    <div class="container">
+        <a class="navbar-brand" href="#" onclick="showMainSite()">
+            <i class="bi bi-book"></i> The <span>Bookshelf</span>
+        </a>
+        <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <i class="bi bi-list text-white fs-2"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="#" onclick="showMainSite(); scrollToSection('home')">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="showMainSite(); scrollToSection('about')">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="showMainSite(); scrollToSection('categories')">Categories</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="showMainSite(); scrollToSection('membership')">Membership</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="showMainSite(); scrollToSection('loyalty')">Loyalty</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="showMainSite(); scrollToSection('contact')">Contact</a></li>
+                <li class="nav-item">
+                    <a class="nav-link btn-account" href="#" onclick="openLoginModal(event)">
+                        <i class="bi bi-person-circle"></i> My Account
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ============ MAIN SITE ============ -->
+<div id="mainSite">
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="container hero-content">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <div class="hero-badges">
+                    <span class="hero-badge"><i class="bi bi-star-fill text-warning"></i> PAN: 1234678</span>
+                    <span class="hero-badge"><i class="bi bi-award"></i> Trusted Bookstore</span>
+                    <span class="hero-badge"><i class="bi bi-truck"></i> Delivery Available</span>
+                </div>
+                <h1>Welcome to <br><span>The Bookshelf</span></h1>
+                <p class="lead">Your one-stop destination for Books, Gifts, Notebooks, Games & More. Discover stories that inspire, gifts that delight, and treasures that last a lifetime.</p>
+                <div class="mt-4">
+                    <a href="#" onclick="openLoginModal(event)" class="btn btn-hero btn-primary-custom">My Account</a>
+                    <a href="#" onclick="scrollToSection('categories')" class="btn btn-hero btn-outline-custom">Explore Collection</a>
+                </div>
+                <div class="row mt-5 g-3">
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-book display-5 me-3 text-warning"></i>
+                            <div>
+                                <div class="h4 mb-0 fw-bold">10,000+</div>
+                                <small>Books Available</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-people display-5 me-3 text-warning"></i>
+                            <div>
+                                <div class="h4 mb-0 fw-bold">5,000+</div>
+                                <small>Happy Members</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-emoji-smile display-5 me-3 text-warning"></i>
+                            <div>
+                                <div class="h4 mb-0 fw-bold">15+ Years</div>
+                                <small>Of Service</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="section-title">
+            <h2>About The Bookshelf</h2>
+            <p>More than just a bookstore — we're a community of readers, dreamers, and gift-givers.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="about-feature">
+                    <div class="icon"><i class="bi bi-book"></i></div>
+                    <h4>Curated Collection</h4>
+                    <p class="text-muted">Handpicked books from classic literature to modern bestsellers, Nepali and international authors.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="about-feature">
+                    <div class="icon"><i class="bi bi-gift"></i></div>
+                    <h4>Unique Gifts</h4>
+                    <p class="text-muted">Thoughtful gifts for every occasion — birthdays, anniversaries, festivals, and special moments.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="about-feature">
+                    <div class="icon"><i class="bi bi-heart"></i></div>
+                    <h4>Customer First</h4>
+                    <p class="text-muted">Personalized service, expert recommendations, and a warm welcoming atmosphere for all.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Categories</h2>
+            <p>Explore our diverse range of products for every need and occasion</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4"><div class="category-card cat-books"><i class="bi bi-book cat-icon"></i><div class="overlay"><h4>Books</h4><small>Fiction, Non-fiction, Academic, Children's & more</small></div></div></div>
+            <div class="col-md-4"><div class="category-card cat-gifts"><i class="bi bi-gift cat-icon"></i><div class="overlay"><h4>Gifts</h4><small>Unique gifts for every special occasion</small></div></div></div>
+            <div class="col-md-4"><div class="category-card cat-notebooks"><i class="bi bi-journal-text cat-icon"></i><div class="overlay"><h4>Notebooks</h4><small>Premium journals, diaries & notebooks</small></div></div></div>
+            <div class="col-md-4"><div class="category-card cat-games"><i class="bi bi-controller cat-icon"></i><div class="overlay"><h4>Games</h4><small>Board games, puzzles & family fun</small></div></div></div>
+            <div class="col-md-4"><div class="category-card cat-stationery"><i class="bi bi-pencil-square cat-icon"></i><div class="overlay"><h4>Stationery</h4><small>Pens, art supplies & office essentials</small></div></div></div>
+            <div class="col-md-4"><div class="category-card cat-other"><i class="bi bi-stars cat-icon"></i><div class="overlay"><h4>& More</h4><small>Discover unique treasures & surprises</small></div></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section class="membership" id="membership">
+    <div class="container position-relative">
+        <div class="section-title">
+            <h2>Membership Programs</h2>
+            <p>Join our exclusive membership and enjoy amazing discounts on every purchase</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="member-tier tier-regular">
+                    <div class="tier-icon"><i class="bi bi-person"></i></div>
+                    <h3 class="tier-name">Regular</h3>
+                    <div class="tier-discount">0<small>% OFF</small></div>
+                    <p class="text-white-50">Perfect for new customers</p>
+                    <ul class="tier-features">
+                        <li><i class="bi bi-check-circle-fill"></i> Free membership</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Earn loyalty points</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Birthday surprises</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Member newsletter</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="member-tier tier-silver">
+                    <div class="tier-icon"><i class="bi bi-award"></i></div>
+                    <h3 class="tier-name">Silver</h3>
+                    <div class="tier-discount">5<small>% OFF</small></div>
+                    <p class="text-white-50">For regular shoppers</p>
+                    <ul class="tier-features">
+                        <li><i class="bi bi-check-circle-fill"></i> 5% discount on all items</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Priority customer service</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Early access to sales</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Special member events</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="member-tier tier-gold featured">
+                    <div class="tier-icon"><i class="bi bi-trophy"></i></div>
+                    <h3 class="tier-name">Gold</h3>
+                    <div class="tier-discount">10<small>% OFF</small></div>
+                    <p class="text-white-50">Our most popular tier</p>
+                    <ul class="tier-features">
+                        <li><i class="bi bi-check-circle-fill"></i> 10% discount on all items</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Free delivery on orders</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Exclusive book launches</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Priority reservations</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Gift wrapping free</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="member-tier tier-platinum">
+                    <div class="tier-icon"><i class="bi bi-gem"></i></div>
+                    <h3 class="tier-name">Platinum</h3>
+                    <div class="tier-discount">15<small>% OFF</small></div>
+                    <p class="text-white-50">Ultimate VIP experience</p>
+                    <ul class="tier-features">
+                        <li><i class="bi bi-check-circle-fill"></i> 15% discount on all items</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Personal shopping assistant</li>
+                        <li><i class="bi bi-check-circle-fill"></i> VIP author meet & greets</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Exclusive merchandise</li>
+                        <li><i class="bi bi-check-circle-fill"></i> All Gold benefits included</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-5">
+            <p class="lead mb-3">🎉 Special Code Format: <strong class="text-warning">TBS-XXXXXX</strong></p>
+            <p class="text-white-50">Get your unique member code when you sign up!</p>
+        </div>
+    </div>
+</section>
+
+<!-- LOYALTY -->
+<section class="loyalty" id="loyalty">
+    <div class="container">
+        <div class="section-title">
+            <h2>Loyalty Points Program</h2>
+            <p>Earn points on every purchase and redeem them for exciting discounts!</p>
+        </div>
+        <div class="loyalty-card mb-5">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2 class="fw-bold mb-3">⭐ How It Works</h2>
+                    <p class="mb-4">Our loyalty program rewards you for every purchase. Both members and guest customers can earn and redeem points!</p>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="bg-white bg-opacity-25 rounded p-3">
+                                <div class="h3 fw-bold mb-0">1 Point</div>
+                                <small>per Rs. 100 spent</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="bg-white bg-opacity-25 rounded p-3">
+                                <div class="h3 fw-bold mb-0">Rs. 1</div>
+                                <small>per point redeemed</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 text-center">
+                    <div style="font-size: 10rem; opacity: 0.3;">⭐</div>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4 mb-5">
+            <div class="col-md-3"><div class="loyalty-step"><div class="step-number">1</div><h5>Shop & Earn</h5><p class="text-muted small">Earn 1 point for every Rs. 100 you spend</p></div></div>
+            <div class="col-md-3"><div class="loyalty-step"><div class="step-number">2</div><h5>Collect Points</h5><p class="text-muted small">Points accumulate automatically</p></div></div>
+            <div class="col-md-3"><div class="loyalty-step"><div class="step-number">3</div><h5>Redeem</h5><p class="text-muted small">Use points for future discounts</p></div></div>
+            <div class="col-md-3"><div class="loyalty-step"><div class="step-number">4</div><h5>Save More</h5><p class="text-muted small">Combine with membership discounts</p></div></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card border-0 shadow h-100" style="border-left: 5px solid var(--primary) !important;">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3"><i class="bi bi-person-badge fs-2 text-primary"></i></div>
+                            <div><h4 class="mb-0">For Members</h4><small class="text-muted">Exclusive benefits</small></div>
+                        </div>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Minimum 50 points</strong> to redeem</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Points never expire</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Bonus points on birthdays</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Combine with membership discount</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-0 shadow h-100" style="border-left: 5px solid #17a2b8 !important;">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-info bg-opacity-10 rounded-circle p-3 me-3"><i class="bi bi-person fs-2 text-info"></i></div>
+                            <div><h4 class="mb-0">For Guest Customers</h4><small class="text-muted">No membership needed</small></div>
+                        </div>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Minimum 100 points</strong> to redeem</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Just use your phone number</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Easy to track & redeem</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Upgrade to membership anytime</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROMOTIONS -->
+<section class="promotions" id="promotions">
+    <div class="container">
+        <div class="section-title">
+            <h2>Special Offers</h2>
+            <p>Exciting promotions and seasonal discounts for our walk-in customers</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="promo-card">
+                    <span class="promo-badge">SEASONAL</span>
+                    <h4>New Year Sale</h4>
+                    <div class="promo-discount">20% OFF</div>
+                    <p>Start the year with great reads!</p>
+                    <small><i class="bi bi-calendar"></i> Jan 1 - Jan 15</small>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="promo-card">
+                    <span class="promo-badge">FESTIVE</span>
+                    <h4>Dashain Special</h4>
+                    <div class="promo-discount">15% OFF</div>
+                    <p>Celebrate with gifts for loved ones.</p>
+                    <small><i class="bi bi-calendar"></i> Dashain Period</small>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="promo-card">
+                    <span class="promo-badge">WINTER</span>
+                    <h4>Christmas Deals</h4>
+                    <div class="promo-discount">Rs. 500 OFF</div>
+                    <p>On purchases above Rs. 2000.</p>
+                    <small><i class="bi bi-calendar"></i> Dec 20 - Dec 26</small>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-5">
+            <div class="bg-white bg-opacity-25 rounded p-4 d-inline-block">
+                <h5 class="mb-2"><i class="bi bi-info-circle"></i> Important Note</h5>
+                <p class="mb-0">Promotions available for <strong>walk-in customers</strong>.<br>Members enjoy their exclusive membership discounts.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-us">
+    <div class="container">
+        <div class="section-title">
+            <h2>Why Choose The Bookshelf?</h2>
+            <p>We're committed to providing the best shopping experience</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6"><div class="why-card"><div class="icon"><i class="bi bi-shield-check"></i></div><h4>Trusted & Authentic</h4><p class="text-muted">PAN Registered (1234678) — 100% genuine products.</p></div></div>
+            <div class="col-md-6"><div class="why-card"><div class="icon"><i class="bi bi-cash-stack"></i></div><h4>Multiple Payment Options</h4><p class="text-muted">Cash, Credit/Debit Cards, or Fonepay.</p></div></div>
+            <div class="col-md-6"><div class="why-card"><div class="icon"><i class="bi bi-percent"></i></div><h4>Best Prices Guaranteed</h4><p class="text-muted">Competitive pricing with regular discounts.</p></div></div>
+            <div class="col-md-6"><div class="why-card"><div class="icon"><i class="bi bi-headset"></i></div><h4>Excellent Service</h4><p class="text-muted">Friendly staff and hassle-free returns.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <div class="container">
+        <div class="section-title">
+            <h2>Visit Us Today</h2>
+            <p>We'd love to see you at our store!</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3 col-sm-6"><div class="contact-info-card"><div class="icon"><i class="bi bi-geo-alt-fill"></i></div><h5>Address</h5><p class="small mb-0">Kathmandu, Nepal</p></div></div>
+            <div class="col-md-3 col-sm-6"><div class="contact-info-card"><div class="icon"><i class="bi bi-telephone-fill"></i></div><h5>Phone</h5><p class="small mb-0">+977-1-XXXXXXX</p></div></div>
+            <div class="col-md-3 col-sm-6"><div class="contact-info-card"><div class="icon"><i class="bi bi-envelope-fill"></i></div><h5>Email</h5><p class="small mb-0">info@thebookshelf.com</p></div></div>
+            <div class="col-md-3 col-sm-6"><div class="contact-info-card"><div class="icon"><i class="bi bi-clock-fill"></i></div><h5>Hours</h5><p class="small mb-0">Sun - Sat: 7AM - 9PM</p></div></div>
+        </div>
+        <div class="text-center mt-5">
+            <div class="bg-white bg-opacity-10 rounded p-4 d-inline-block">
+                <h5 class="mb-3"><i class="bi bi-building"></i> Business Information</h5>
+                <div class="row g-3">
+                    <div class="col-md-4"><div class="small text-white-50">Business Name</div><div class="fw-bold">The Bookshelf</div></div>
+                    <div class="col-md-4"><div class="small text-white-50">PAN Number</div><div class="fw-bold text-warning">1234678</div></div>
+                    <div class="col-md-4"><div class="small text-white-50">Category</div><div class="fw-bold">Books, Gifts & More</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</div>
+<!-- END MAIN SITE -->
+
+<!-- ============ MY ACCOUNT SECTION ============ -->
+<div id="accountSection" class="account-section">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="bi bi-person-circle"></i> My Account</h2>
+            <button class="btn btn-outline-secondary" onclick="logoutAccount()">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </button>
+        </div>
+        
+        <div class="account-card">
+            <div class="account-header">
+                <div class="d-flex align-items-center flex-wrap">
+                    <div class="account-avatar" id="accountAvatar">U</div>
+                    <div class="flex-grow-1">
+                        <h3 class="mb-1" id="accountName">Customer Name</h3>
+                        <div id="accountMeta" class="text-white-50"></div>
+                    </div>
+                    <div class="mt-3 mt-md-0">
+                        <div class="points-badge-big">
+                            <div class="small">Loyalty Points</div>
+                            <div class="points-number" id="accountPoints">0</div>
+                            <div class="small">⭐ Points</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-3 col-6">
+                        <div class="stat-mini">
+                            <div class="stat-value" id="statPurchases">0</div>
+                            <div class="stat-label">Total Purchases</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-mini">
+                            <div class="stat-value" id="statSpent">Rs. 0</div>
+                            <div class="stat-label">Total Spent</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-mini">
+                            <div class="stat-value" id="statEarned">0</div>
+                            <div class="stat-label">Points Earned</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-mini">
+                            <div class="stat-value" id="statRedeemed">0</div>
+                            <div class="stat-label">Points Redeemed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="account-card" id="memberBenefitsCard" style="display:none;">
+            <div class="card-body">
+                <h4 class="mb-3"><i class="bi bi-award text-warning"></i> Your Membership Benefits</h4>
+                <div id="memberBenefitsContent"></div>
+            </div>
+        </div>
+        
+        <div class="account-card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                <h4 class="mb-0"><i class="bi bi-clock-history"></i> Purchase History</h4>
+                <span class="badge bg-primary" id="purchaseCount">0 purchases</span>
+            </div>
+            <div class="card-body" id="purchaseHistoryContainer">
+                <p class="text-muted text-center">No purchases yet.</p>
+            </div>
+        </div>
+        
+        <div class="account-card">
+            <div class="card-header bg-white py-3">
+                <h4 class="mb-0"><i class="bi bi-star"></i> Points Summary</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="p-3 bg-success bg-opacity-10 rounded">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="small text-muted">Total Points Earned</div>
+                                    <div class="h4 mb-0 text-success" id="totalPointsEarnedAcc">0</div>
+                                </div>
+                                <i class="bi bi-arrow-up-circle fs-1 text-success"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 bg-danger bg-opacity-10 rounded">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="small text-muted">Total Points Redeemed</div>
+                                    <div class="h4 mb-0 text-danger" id="totalPointsRedeemedAcc">0</div>
+                                </div>
+                                <i class="bi bi-arrow-down-circle fs-1 text-danger"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="alert alert-info mt-3 mb-0">
+                    <i class="bi bi-info-circle"></i> 
+                    <strong>How to earn more:</strong> Spend Rs. 100 = Earn 1 point.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <h5><i class="bi bi-book"></i> The Bookshelf</h5>
+                <p class="small">Your trusted destination for books, gifts, and more.</p>
+                <div class="social-icons mt-3">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-twitter"></i></a>
+                    <a href="#"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <h5>Quick Links</h5>
+                <a href="#" onclick="showMainSite(); scrollToSection('home')">Home</a>
+                <a href="#" onclick="showMainSite(); scrollToSection('about')">About Us</a>
+                <a href="#" onclick="showMainSite(); scrollToSection('categories')">Categories</a>
+                <a href="#" onclick="showMainSite(); scrollToSection('contact')">Contact</a>
+            </div>
+            <div class="col-md-3">
+                <h5>Programs</h5>
+                <a href="#" onclick="showMainSite(); scrollToSection('membership')">Membership</a>
+                <a href="#" onclick="showMainSite(); scrollToSection('loyalty')">Loyalty Points</a>
+                <a href="#" onclick="showMainSite(); scrollToSection('promotions')">Special Offers</a>
+                <a href="#" onclick="openLoginModal(event)">My Account</a>
+            </div>
+            <div class="col-md-3">
+                <h5>Customer Service</h5>
+                <a href="#">Return Policy</a>
+                <a href="#">Shipping Info</a>
+                <a href="#">FAQ</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="mb-0">© 2026 <strong>The Bookshelf</strong> - Books, Gifts & More | PAN: 1234678 | All Rights Reserved</p>
+            <p class="small text-white-50 mt-2 mb-0">Made with <i class="bi bi-heart-fill text-danger"></i> for book lovers</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/9771234567890" class="floating-btn" target="_blank" title="Chat with us">
+    <i class="bi bi-whatsapp"></i>
+</a>
+
+<!-- ============ LOGIN MODAL ============ -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 20px; overflow: hidden;">
+            <div class="modal-header bg-primary text-white border-0">
+                <h5 class="modal-title"><i class="bi bi-person-circle"></i> My Account Login</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <ul class="nav nav-pills mb-4 login-tabs justify-content-center">
+                    <li class="nav-item">
+                        <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#memberLoginTab">
+                            <i class="bi bi-person-badge"></i> Member Login
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#guestLoginTab">
+                            <i class="bi bi-phone"></i> Guest Login
+                        </button>
+                    </li>
+                </ul>
+                
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="memberLoginTab">
+                        <div class="text-center mb-3">
+                            <i class="bi bi-person-badge fs-1 text-primary"></i>
+                            <h5>Member Login</h5>
+                            <small class="text-muted">Enter your TBS member code</small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Member Code</label>
+                            <input type="text" id="loginMemberCode" class="form-control form-control-lg text-uppercase" 
+                                   placeholder="e.g., TBS-AB3X9K" maxlength="10"
+                                   oninput="this.value = this.value.toUpperCase()">
+                            <small class="text-muted">Format: TBS-XXXXXX</small>
+                        </div>
+                        <button class="btn btn-primary w-100 btn-lg" onclick="loginAsMember(event)">
+                            <i class="bi bi-box-arrow-in-right"></i> Login as Member
+                        </button>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="guestLoginTab">
+                        <div class="text-center mb-3">
+                            <i class="bi bi-phone fs-1 text-info"></i>
+                            <h5>Guest Login</h5>
+                            <small class="text-muted">Enter your registered phone number</small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="text" id="loginGuestPhone" class="form-control form-control-lg" 
+                                   placeholder="e.g., 9841234567" maxlength="10">
+                            <small class="text-muted">10-digit phone number</small>
+                        </div>
+                        <button class="btn btn-info text-white w-100 btn-lg" onclick="loginAsGuest(event)">
+                            <i class="bi bi-box-arrow-in-right"></i> Login as Guest
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="alert alert-warning mt-4 mb-0 small">
+                    <i class="bi bi-info-circle"></i> <strong>Note:</strong> 
+                    If your information is not displayed, please visit the bookstore to register your details.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// =====================================================================
+// ⚠️ IMPORTANT: Yaha afno Google Apps Script URL rakhnuhos!
+// Apps Script deploy garepachi URL milcha.
+// Example: 'https://script.google.com/macros/s/AKfycbzXXXXXXX/exec'
+// =====================================================================
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxPgiwApOrkHbK96u2NP7P3jYDKBl2abxyWNWRtMTIhYsso0cqoTCw5p54jUli_lnbIIA/exec';
+
+// =====================================================================
+// NAVBAR SCROLL EFFECT
+// =====================================================================
+window.addEventListener('scroll', function() {
+    const nav = document.getElementById('mainNav');
+    if (window.scrollY > 50) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+});
+
+function scrollToSection(sectionId) {
+    const target = document.getElementById(sectionId);
+    if (target) {
+        const offset = 70;
+        window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+    }
+    const navCollapse = document.getElementById('navbarNav');
+    if (navCollapse.classList.contains('show')) {
+        new bootstrap.Collapse(navCollapse).hide();
+    }
+}
+
+function showMainSite() {
+    document.getElementById('mainSite').style.display = 'block';
+    document.getElementById('accountSection').classList.remove('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// =====================================================================
+// MY ACCOUNT SYSTEM
+// =====================================================================
+let currentLoggedInUser = null;
+
+function showLoading(show) {
+    const overlay = document.getElementById('loadingOverlay');
+    if (show) overlay.classList.add('active');
+    else overlay.classList.remove('active');
+}
+
+function openLoginModal(event) {
+    if (event) event.preventDefault();
+    if (currentLoggedInUser) {
+        showAccountDashboard();
+        return;
+    }
+    const modal = new bootstrap.Modal(document.getElementById('loginModal'));
+    modal.show();
+}
+
+async function loginAsMember(event) {
+    const code = document.getElementById('loginMemberCode').value.trim().toUpperCase();
+    if (!code) {
+        alert('Please enter your member code!');
+        return;
+    }
+    
+    const btn = event.target;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="bi bi-arrow-repeat spin"></i> Loading...';
+    btn.disabled = true;
+    
+    try {
+        const url = `${APPS_SCRIPT_URL}?type=member&code=${encodeURIComponent(code)}`;
+        const response = await fetch(url);
+        const data = await response.json();
+        
+        if (data.found) {
+            currentLoggedInUser = { 
+                type: 'member', 
+                data: data.customer, 
+                history: data.purchaseHistory || [] 
+            };
+            bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+            document.getElementById('loginMemberCode').value = '';
+            showAccountDashboard();
+        } else {
+            alert('❌ ' + (data.error || 'Member not found! Please check your code.'));
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('❌ Connection error! Please check:\n\n1. Internet connection\n2. Apps Script URL is correct\n3. Apps Script is deployed\n\nError: ' + error.message);
+    } finally {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+    }
+}
+
+async function loginAsGuest(event) {
+    const phone = document.getElementById('loginGuestPhone').value.trim();
+    if (!phone || phone.length !== 10 || !/^\d+$/.test(phone)) {
+        alert('Please enter a valid 10-digit phone number!');
+        return;
+    }
+    
+    const btn = event.target;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="bi bi-arrow-repeat spin"></i> Loading...';
+    btn.disabled = true;
+    
+    try {
+        const url = `${APPS_SCRIPT_URL}?type=guest&phone=${encodeURIComponent(phone)}`;
+        const response = await fetch(url);
+        const data = await response.json();
+        
+        if (data.found) {
+            currentLoggedInUser = { 
+                type: 'guest', 
+                data: data.customer, 
+                history: data.purchaseHistory || [] 
+            };
+            bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+            document.getElementById('loginGuestPhone').value = '';
+            showAccountDashboard();
+        } else {
+            alert('❌ ' + (data.error || 'No account found with this phone number!\n\nPlease make a purchase at our store first to register.'));
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('❌ Connection error! Please check:\n\n1. Internet connection\n2. Apps Script URL is correct\n3. Apps Script is deployed\n\nError: ' + error.message);
+    } finally {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+    }
+}
+
+function logoutAccount() {
+    if (confirm('Are you sure you want to logout?')) {
+        currentLoggedInUser = null;
+        showMainSite();
+    }
+}
+
+function showAccountDashboard() {
+    document.getElementById('mainSite').style.display = 'none';
+    document.getElementById('accountSection').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    renderAccountDetails();
+}
+
+function renderAccountDetails() {
+    if (!currentLoggedInUser) return;
+    
+    const user = currentLoggedInUser.data;
+    const history = currentLoggedInUser.history || [];
+    const isMember = currentLoggedInUser.type === 'member';
+    
+    // Header
+    const initial = user.Name ? user.Name.charAt(0).toUpperCase() : 'U';
+    document.getElementById('accountAvatar').innerText = initial;
+    document.getElementById('accountName').innerText = user.Name || 'Customer';
+    
+    let metaHTML = '';
+    if (isMember) {
+        const tierName = user.MembershipTier || 'Regular';
+        const tierClass = 'tier-' + tierName.toLowerCase();
+        metaHTML = `
+            <div>
+                <span class="tier-badge-member ${tierClass}">${tierName} Member</span>
+                <span class="ms-2 text-white-50">• ${user.TierDiscount || '0%'} OFF</span>
+            </div>
+            <div class="mt-1">
+                <i class="bi bi-key"></i> Code: <strong>${user.Code}</strong>
+                <span class="mx-2">|</span>
+                <i class="bi bi-phone"></i> ${user.Phone}
+                ${user.Email ? `<span class="mx-2">|</span><i class="bi bi-envelope"></i> ${user.Email}` : ''}
+            </div>
+            <div class="mt-1 small">
+                <i class="bi bi-calendar"></i> Member since: ${user.JoinDate || 'N/A'}
+            </div>
+        `;
+    } else {
+        metaHTML = `
+            <div><span class="badge bg-info">Guest Customer</span></div>
+            <div class="mt-1"><i class="bi bi-phone"></i> ${user.Phone}</div>
+            <div class="mt-1 small"><i class="bi bi-calendar"></i> Since: ${user.JoinDate || 'N/A'}</div>
+        `;
+    }
+    document.getElementById('accountMeta').innerHTML = metaHTML;
+    
+    // Points
+    document.getElementById('accountPoints').innerText = user.Points || 0;
+    
+    // Stats
+    const totalSpent = parseFloat(user.TotalSpent) || 0;
+    const totalPurchases = parseInt(user.TotalPurchases) || 0;
+    const totalEarned = history.reduce((sum, s) => sum + (parseInt(s.PointsEarned) || 0), 0);
+    const totalRedeemed = history.reduce((sum, s) => sum + (parseInt(s.PointsRedeemed) || 0), 0);
+    
+    document.getElementById('statPurchases').innerText = totalPurchases;
+    document.getElementById('statSpent').innerText = 'Rs. ' + totalSpent.toLocaleString();
+    document.getElementById('statEarned').innerText = totalEarned;
+    document.getElementById('statRedeemed').innerText = totalRedeemed;
+    document.getElementById('totalPointsEarnedAcc').innerText = totalEarned;
+    document.getElementById('totalPointsRedeemedAcc').innerText = totalRedeemed;
+    
+    // Member benefits
+    const benefitsCard = document.getElementById('memberBenefitsCard');
+    if (isMember) {
+        benefitsCard.style.display = 'block';
+        const discount = parseInt(user.TierDiscount) || 0;
+        const points = parseInt(user.Points) || 0;
+        const minRedeem = 50; // Member minimum
+        const canRedeem = points >= minRedeem;
+        
+        document.getElementById('memberBenefitsContent').innerHTML = `
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="p-3 border rounded h-100">
+                        <h6><i class="bi bi-percent text-success"></i> Your Discount</h6>
+                        <div class="h2 text-success mb-0">${discount}% OFF</div>
+                        <small class="text-muted">On all purchases automatically</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-3 border rounded h-100">
+                        <h6><i class="bi bi-star text-warning"></i> Points Status</h6>
+                        <div class="h2 text-warning mb-0">${points} pts</div>
+                        <small class="text-muted">
+                            ${canRedeem 
+                                ? `<span class="text-success">✓ Ready to redeem! (Min: ${minRedeem})</span>` 
+                                : `Need ${minRedeem - points} more points to redeem`}
+                        </small>
+                    </div>
+                </div>
+            </div>
+            <div class="alert alert-primary mt-3 mb-0">
+                <i class="bi bi-gift"></i> <strong>Member Exclusive:</strong> Enjoy ${discount}% discount on every purchase + earn loyalty points!
+            </div>
+        `;
+    } else {
+        benefitsCard.style.display = 'none';
+    }
+    
+    // Purchase history
+    const historyContainer = document.getElementById('purchaseHistoryContainer');
+    document.getElementById('purchaseCount').innerText = history.length + ' purchases';
+    
+    if (history.length === 0) {
+        historyContainer.innerHTML = `
+            <div class="text-center py-5">
+                <i class="bi bi-cart-x display-1 text-muted"></i>
+                <h5 class="mt-3 text-muted">No purchases yet</h5>
+                <p class="text-muted">Visit our store to start earning loyalty points!</p>
+            </div>
+        `;
+    } else {
+        let historyHTML = '';
+        history.forEach(sale => {
+            const paymentIcons = { 'Cash': '💵', 'Card': '💳', 'Fonepay': '📱' };
+            const payIcon = paymentIcons[sale.PaymentMode] || '💵';
+            const total = parseFloat(sale.Total || 0);
+            const pointsEarned = parseInt(sale.PointsEarned || 0);
+            const pointsRedeemed = parseInt(sale.PointsRedeemed || 0);
+            
+            historyHTML += `
+                <div class="purchase-item">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap">
+                        <div class="flex-grow-1">
+                            <div class="d-flex align-items-center mb-1">
+                                <strong class="me-2">${payIcon} Rs. ${total.toLocaleString()}</strong>
+                            </div>
+                            <small class="text-muted d-block mb-1">
+                                <i class="bi bi-calendar"></i> ${sale.Date || 'N/A'}
+                            </small>
+                            <small class="text-muted d-block">
+                                <i class="bi bi-bag"></i> ${sale.Items || 'Items purchased'}
+                            </small>
+                        </div>
+                        <div class="text-end mt-2 mt-md-0">
+                            ${pointsEarned > 0 ? `<div class="small text-success"><i class="bi bi-arrow-up-circle"></i> +${pointsEarned} pts</div>` : ''}
+                            ${pointsRedeemed > 0 ? `<div class="small text-danger"><i class="bi bi-arrow-down-circle"></i> -${pointsRedeemed} pts</div>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        historyContainer.innerHTML = historyHTML;
+    }
+}
+
+// =====================================================================
+// ANIMATE ON SCROLL
+// =====================================================================
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.about-feature, .category-card, .member-tier, .promo-card, .why-card, .loyalty-step').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+});
+</script>
+
+</body>
+</html>
